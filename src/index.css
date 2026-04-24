@@ -1,0 +1,391 @@
+:root {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  color: #1f2933;
+  background: #f5f6f8;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --surface: #ffffff;
+  --surface-soft: #f7f8fa;
+  --line: #d8dee6;
+  --text-soft: #697586;
+  --heading: #1f2933;
+  --brand: #2563eb;
+  --danger: #c2410c;
+  --success-bg: #eaf7ee;
+  --success-text: #166534;
+  --shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f5f6f8;
+  color: var(--heading);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 2rem;
+}
+
+.topbar,
+.panel,
+.board-column,
+.notice {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.25rem;
+}
+
+.page-note {
+  margin: 0 0 0.4rem;
+  color: var(--brand);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.45rem;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.page-text,
+.panel-heading p,
+.section-text,
+.project-card span,
+.project-card small,
+.task-card p,
+.status-box small {
+  color: var(--text-soft);
+}
+
+.status-box {
+  min-width: 220px;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+
+.status-tag,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.status-tag {
+  background: #eef2f7;
+  color: var(--text-soft);
+  margin-bottom: 0.45rem;
+}
+
+.status-tag--ok {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.notice {
+  margin: 1rem 0;
+  padding: 0.95rem 1rem;
+}
+
+.notice--error {
+  background: #fff2e8;
+  color: #8a3412;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.sidebar,
+.content {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.panel {
+  padding: 1rem;
+}
+
+.panel-heading {
+  margin-bottom: 0.9rem;
+}
+
+.stack-form,
+.project-list,
+.task-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+label span,
+.status-field span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--heading);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.inline-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.primary-button,
+.project-card__main,
+.text-button {
+  border: 0;
+}
+
+.primary-button {
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.summary-item {
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+
+.summary-item strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1.35rem;
+}
+
+.summary-item span {
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.project-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+.project-card--active {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.project-card__main {
+  width: 100%;
+  padding: 1rem;
+  background: transparent;
+  text-align: left;
+}
+
+.project-card__main strong,
+.task-card h4 {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.text-button {
+  padding: 0.55rem 1rem 0.95rem;
+  background: transparent;
+  color: var(--danger);
+  text-align: left;
+  font-weight: 600;
+}
+
+.content-header {
+  padding: 0 0.1rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.board-column {
+  padding: 1rem;
+}
+
+.board-column__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.board-column__header span {
+  width: 2rem;
+  height: 2rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--text-soft);
+}
+
+.task-card {
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.task-card__top,
+.task-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.task-card__meta {
+  align-items: center;
+  margin: 0.8rem 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.status-field {
+  display: block;
+}
+
+.pill--low {
+  background: #eef8f1;
+  color: #166534;
+}
+
+.pill--medium {
+  background: #fff6e8;
+  color: #9a6700;
+}
+
+.pill--high {
+  background: #fdf0e7;
+  color: #b45309;
+}
+
+.empty-box {
+  padding: 1rem;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.empty-box.small {
+  padding: 0.9rem;
+}
+
+@media (max-width: 960px) {
+  .topbar,
+  .workspace,
+  .board,
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    display: grid;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: min(100% - 1rem, 100%);
+    padding-top: 0.75rem;
+  }
+
+  .topbar,
+  .panel,
+  .board-column {
+    padding: 1rem;
+  }
+
+  .inline-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .task-card__top,
+  .task-card__meta {
+    display: grid;
+  }
+}

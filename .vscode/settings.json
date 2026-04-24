@@ -1,0 +1,25 @@
+{
+  "explorer.compactFolders": true,
+  "explorer.sortOrder": "type",
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/.vscode": true,
+    "**/.vite": true,
+    "**/.vite-temp": true,
+    "**/dist": true,
+    "**/node_modules": true
+  },
+  "search.exclude": {
+    "**/.vite": true,
+    "**/.vite-temp": true,
+    "**/dist": true,
+    "**/node_modules": true
+  },
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, .gitignore, vite.config.js",
+    "README.md": ".vscode/settings.json",
+    "server.js": ".env.example"
+  }
+}
